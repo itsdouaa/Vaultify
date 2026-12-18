@@ -648,10 +648,7 @@ class History
 class Field
 class Metadata
 
-%%========================
 %% Ownership Hierarchy
-%%========================
-
 User "1" --> "0..*" Vault : owns
 
 Vault "1" *-- "0..*" Entry : contains
@@ -659,53 +656,32 @@ Vault "1" *-- "0..*" Folder : contains
 Vault "1" *-- "0..*" Tag : contains
 Vault "1" *-- "0..*" Identity : contains
 
-%%========================
 %% Entry Composition
-%%========================
-
 Entry "1" *-- "1..*" Field : contains
 Entry "1" *-- "0..*" Attachment : contains
 Entry "1" *-- "0..*" History : contains
-Entry "1" *-- "1" Metadata
+Entry "1" *-- "1" Metadata : has
 
-%%========================
 %% Entry Relationships
-%%========================
-
 Entry "0..*" --> "0..*" Tag : tagged with
 Folder "0..1" --> "0..*" Entry : contains
 Entry "0..*" --> "0..1" Identity : references
 
-%%========================
 %% History
-%%========================
-
 History "1" *-- "0..*" Attachment : contains
 
-%%========================
 %% Identity Composition
-%%========================
-
 Identity "1" *-- "1..*" Field : contains
-Identity "1" *-- "1" Metadata
+Identity "1" *-- "1" Metadata : has
 
-%%========================
-%% Folder Structure
-%%========================
+%% Folder Hierarchy
+Folder "0..1" --> "0..*" Folder : parent / children
 
-Folder "0..1" --> "1" Folder : parent
-Folder "1" --> "0..*" Folder : children
-
-%%========================
 %% Generic Metadata Ownership
-%%========================
-
-User "1" *-- "1" Metadata
-Vault "1" *-- "1" Metadata
-Folder "1" *-- "1" Metadata
-Entry "1" *-- "1" Metadata
-Identity "1" *-- "1" Metadata
-Tag "1" *-- "1" Metadata
+User "1" *-- "1" Metadata : has
+Vault "1" *-- "1" Metadata : has
+Folder "1" *-- "1" Metadata : has
+Tag "1" *-- "1" Metadata : has
 ```
 
 ### Diagram Legend
